@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Abhay Portfolio</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,Arial;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+
+body{
+background:white;
+color:#111827;
+}
+
+
+
+/* NAV */
+
+nav{
+
+height:75px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 8%;
+
+background:white;
+
+position:fixed;
+top:0;
+width:100%;
+z-index:10;
+
+box-shadow:0 2px 15px #0002;
+
+}
+
+
+.logo{
+
+font-size:28px;
+font-weight:bold;
+
+}
+
+.logo span{
+color:#4f46e5;
+}
+
+
+
+nav a{
+
+text-decoration:none;
+margin-left:25px;
+color:#111827;
+font-weight:600;
+
+}
+
+
+
+nav a:hover{
+color:#4f46e5;
+}
+
+
+
+
+
+/* HERO */
+
+.hero{
+
+height:100vh;
+
+display:flex;
+align-items:center;
+justify-content:space-around;
+
+padding:90px 8%;
+
+position:relative;
+
+overflow:hidden;
+
+background:white;
+
+}
+
+
+
+
+.hero::before{
+
+content:"";
+
+position:absolute;
+inset:0;
+
+
+background-image:
+
+radial-gradient(circle,#777 2px,transparent 3px),
+linear-gradient(120deg,transparent 49%,#ddd 50%,transparent 51%),
+linear-gradient(30deg,transparent 49%,#ddd 50%,transparent 51%);
+
+
+background-size:
+
+90px 90px,
+180px 180px,
+220px 220px;
+
+
+opacity:.45;
+
+}
+
+
+
+.hero::after{
+
+content:"";
+
+position:absolute;
+
+right:140px;
+top:140px;
+
+width:420px;
+height:420px;
+
+background:#ffd21f;
+
+border-radius:50%;
+
+z-index:0;
+
+}
+
+
+
+
+
+.hero-content{
+
+position:relative;
+z-index:2;
+
+}
+
+
+.hero h1{
+
+font-size:65px;
+
+}
+
+
+.hero h1 span{
+
+color:#ff7200;
+
+}
+
+
+
+.hero p{
+
+font-size:25px;
+margin:20px 0;
+
+}
+
+
+
+
+.btn{
+
+background:#3726e5;
+
+color:white;
+
+border:none;
+
+padding:14px 30px;
+
+border-radius:30px;
+
+cursor:pointer;
+
+font-size:18px;
+
+}
+
+
+
+.profile{
+    width:380px;
+    height:380px;
+    object-fit:contain;
+}
+
+
+.social img{
+
+width:45px;
+margin:25px 8px;
+
+}
+
+
+
+
+
+
+/* COMMON */
+
+section{
+
+padding:90px 8%;
+
+min-height:450px;
+
+}
+
+
+
+.title{
+
+text-align:center;
+
+font-size:42px;
+
+margin-bottom:40px;
+
+}
+
+
+
+
+
+
+/* BLUE AREA */
+
+#skills,
+#projects,
+#contact{
+
+
+background:linear-gradient(
+135deg,
+#004aad,
+#001f54
+);
+
+color:white;
+
+}
+
+
+
+
+
+
+.title{
+
+color:white;
+
+}
+
+
+
+
+/* SKILLS */
+
+
+.skills{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(150px,1fr));
+
+gap:25px;
+
+}
+
+
+
+.skill{
+
+
+background:#071a3d;
+
+padding:30px;
+
+border-radius:20px;
+
+text-align:center;
+
+box-shadow:0 10px 30px #0005;
+
+}
+
+
+
+.skill img{
+
+width:60px;
+
+}
+
+
+
+
+/* PROJECTS */
+
+
+.projects{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(250px,1fr));
+
+gap:30px;
+
+}
+
+
+
+
+.card{
+
+
+background:#071a3d;
+
+padding:30px;
+
+border-radius:20px;
+
+box-shadow:0 10px 30px #0005;
+
+}
+
+
+
+.card p{
+
+color:#dbeafe;
+
+margin-top:10px;
+
+}
+
+
+
+.card button{
+
+margin-top:20px;
+
+padding:12px 25px;
+
+border:none;
+
+border-radius:20px;
+
+background:#ff7200;
+
+cursor:pointer;
+
+}
+
+
+
+
+
+
+/* CONTACT */
+
+
+#contact p{
+
+font-size:22px;
+
+color:#e0f2fe;
+
+text-align:center;
+
+}
+
+
+
+
+
+
+/* MODAL */
+
+
+.modal{
+
+display:none;
+
+position:fixed;
+
+inset:0;
+
+background:#0009;
+
+justify-content:center;
+
+align-items:center;
+
+z-index:20;
+
+}
+
+
+
+.modal-box{
+
+background:white;
+
+color:#111;
+
+width:90%;
+
+max-width:450px;
+
+padding:30px;
+
+border-radius:20px;
+
+}
+
+
+
+.close{
+
+float:right;
+
+cursor:pointer;
+
+font-size:25px;
+
+}
+
+
+
+input{
+
+width:100%;
+
+padding:12px;
+
+margin:10px 0;
+
+}
+
+
+
+.result{
+
+background:#eee;
+
+padding:15px;
+
+margin-top:15px;
+
+}
+
+
+
+
+
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+
+
+<nav>
+
+<div class="logo">
+Abhay<span>.</span>
+</div>
+
+
+<div>
+
+<a href="#">Home</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#contact">Contact</a>
+
+</div>
+
+</nav>
+
+
+
+
+
+
+
+<div class="hero">
+
+
+<div class="hero-content">
+
+
+<h1>
+
+Hi There,
+
+<br>
+
+I'm <span>Abhay</span>
+
+</h1>
+
+
+
+<p>
+Frontend Developer | JavaScript Enthusiast
+</p>
+
+
+
+<button class="btn">
+
+About Me ↓
+
+</button>
+
+
+
+<div class="social">
+
+
+<img src="https://cdn-icons-png.flaticon.com/512/174/174857.png">
+
+<img src="https://cdn-icons-png.flaticon.com/512/733/733553.png">
+
+<img src="https://cdn-icons-png.flaticon.com/512/733/733579.png">
+
+
+</div>
+
+
+</div>  
+
+<img class="profile"
+src="https://cdn.jsdelivr.net/gh/rahuldkjain/github-profile-readme-generator@master/src/images/hi.gif"
+alt="Animated boy saying hi">
+
+
+</div>
+
+
+
+
+
+
+<section id="skills">
+
+
+<h2 class="title">
+Skills & Abilities
+</h2>
+
+
+
+<div class="skills">
+
+
+<div class="skill">
+
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg">
+
+<h3>HTML</h3>
+
+</div>
+
+
+<div class="skill">
+
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg">
+
+<h3>CSS</h3>
+
+</div>
+
+
+
+<div class="skill">
+
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg">
+
+<h3>JavaScript</h3>
+
+</div>
+
+
+
+<div class="skill">
+
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg">
+
+<h3>React</h3>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+
+
+
+
+
+<section id="projects">
+
+
+<h2 class="title">
+
+Projects
+
+</h2>
+
+
+
+<div class="projects">
+
+
+<div class="card">
+
+
+<h2>SIP Calculator</h2>
+
+
+<p>
+Investment calculator project
+</p>
+
+
+
+<button onclick="openCalc()">
+
+View Project
+
+</button>
+
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+<section id="contact">
+
+
+<h2 class="title">
+
+Contact
+
+</h2>
+
+
+<p>
+
+Email : abhay@email.com
+
+</p>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="modal" id="modal">
+
+
+<div class="modal-box">
+
+
+<span class="close" onclick="closeCalc()">✖</span>
+
+
+<h2>SIP Calculator</h2>
+
+
+
+<input id="amount" placeholder="Monthly Investment">
+
+
+<input id="rate" placeholder="Return %">
+
+
+<input id="years" placeholder="Years">
+
+
+<button class="btn" onclick="calc()">
+
+Calculate
+
+</button>
+
+
+
+<div class="result" id="result">
+
+</div>
+
+
+</div>
+
+</div>
+
+
+
+
+
+
+
+<script>
+
+
+function openCalc(){
+
+modal.style.display="flex";
+
+}
+
+
+
+function closeCalc(){
+
+modal.style.display="none";
+
+}
+
+
+
+function calc(){
+
+
+let p=Number(amount.value);
+
+let r=Number(rate.value)/12/100;
+
+let y=Number(years.value);
+
+
+let m=y*12;
+
+
+let future=
+
+p*((Math.pow(1+r,m)-1)/r)*(1+r);
+
+
+
+result.innerHTML=
+
+`
+Invested:
+
+₹${(p*m).toLocaleString("en-IN")}
+
+<br><br>
+
+Future Value:
+
+₹${Math.round(future)
+.toLocaleString("en-IN")}
+`;
+
+}
+
+
+
+</script>
+
+
+</body>
+</html>
